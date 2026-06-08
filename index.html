@@ -1,0 +1,156 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+<meta charset="UTF-8">  
+<title>Tentang Perasaan 💖</title>  <style>  
+body {  
+  margin: 0;  
+  height: 100vh;  
+  overflow: hidden;  
+  font-family: Arial;  
+  color: white;  
+  background: radial-gradient(circle at top, #1a001f, #000);  
+}  
+  
+/* rain */  
+.drop {  
+  position: absolute;  
+  width: 2px;  
+  height: 20px;  
+  background: rgba(255,255,255,0.2);  
+  animation: fall linear infinite;  
+  pointer-events: none;  
+}  
+  
+@keyframes fall {  
+  from { transform: translateY(-10vh); }  
+  to { transform: translateY(110vh); }  
+}  
+  
+/* layout */  
+.container {  
+  position: absolute;  
+  top: 50%;  
+  left: 50%;  
+  transform: translate(-50%,-50%);  
+  text-align: center;  
+  width: 80%;  
+  z-index: 10;  
+}  
+  
+h1 {  
+  font-size: 38px;  
+  text-shadow: 0 0 20px #ff4d6d;  
+}  
+  
+#text {  
+  margin-top: 20px;  
+  font-size: 18px;  
+  min-height: 120px;  
+  line-height: 1.6;  
+}  
+  
+/* button */  
+button {  
+  margin-top: 20px;  
+  padding: 10px 25px;  
+  border: none;  
+  border-radius: 25px;  
+  background: #ff4d6d;  
+  color: white;  
+  cursor: pointer;  
+  box-shadow: 0 0 15px #ff4d6d;  
+  transition: 0.3s;  
+  position: relative;  
+  z-index: 10;  
+}  
+  
+button:hover {  
+  transform: scale(1.05);  
+}  
+  
+/* fade */  
+.fade {  
+  animation: fadeIn 1s ease-in-out;  
+}  
+  
+@keyframes fadeIn {  
+  from {opacity: 0;}  
+  to {opacity: 1;}  
+}  
+</style>  </head>  <body>  <div class="container">  
+  <h1>💖 Tentang Perasaan</h1>    <div id="text"></div>  <button onclick="next()">Next 💌</button>
+
+</div>  <script>  
+  
+/* rain */  
+for (let i = 0; i < 100; i++) {  
+  let d = document.createElement("div");  
+  d.className = "drop";  
+  d.style.left = Math.random() * 100 + "vw";  
+  d.style.animationDuration = (0.5 + Math.random() * 1.5) + "s";  
+  document.body.appendChild(d);  
+}  
+  
+/* music (click to enable) */  
+let music = new Audio("music.mp3");  
+music.loop = true;  
+music.volume = 0.5;  
+  
+document.body.addEventListener("click", () => {  
+  music.play().catch(()=>{});  
+}, { once: true });  
+  
+/* STORY ABOUT FEELINGS (Laki-laki ke perempuan) */  
+const scenes = [  
+"Aku tidak tahu kapan tepatnya perasaan ini mulai tumbuh...",  
+"Tapi yang pasti, kamu mulai sering muncul di pikiranku tanpa aku sadari.",  
+"Aku hanya laki-laki biasa yang diam-diam memperhatikanmu dari jauh.",  
+"Aku tidak selalu berani menunjukkan apa yang aku rasakan.",  
+"Tapi setiap kali melihatmu tersenyum, ada sesuatu yang terasa hangat di hati ini.",  
+"Aku tidak berharap kamu merasakan hal yang sama.",  
+"Aku hanya ingin kamu tahu...",  
+"Bahwa ada seseorang yang selalu peduli padamu, meskipun kamu tidak menyadarinya.",  
+"Dan jika suatu hari kamu bertanya siapa orang itu...",  
+"Mungkin aku hanya akan tersenyum dan diam saja ❤️"  
+];  
+  
+let i = 0;  
+  
+/* typing effect */  
+function typeText(text, cb) {  
+  const el = document.getElementById("text");  
+  el.innerHTML = "";  
+  
+  let j = 0;  
+  
+  let t = setInterval(() => {  
+    el.innerHTML += text[j];  
+    j++;  
+  
+    if (j >= text.length) {  
+      clearInterval(t);  
+      if (cb) setTimeout(cb, 600);  
+    }  
+  }, 35);  
+}  
+  
+/* next button */  
+function next() {  
+  if (i < scenes.length) {  
+    typeText(scenes[i], () => {  
+      document.getElementById("text").classList.add("fade");  
+      setTimeout(() => {  
+        document.getElementById("text").classList.remove("fade");  
+      }, 600);  
+    });  
+    i++;  
+  } else {  
+    document.getElementById("text").innerHTML =  
+      "💖 Tidak semua perasaan harus dimiliki... beberapa cukup dirasakan dalam diam.";  
+  }  
+}  
+  
+next();  
+  
+</script>  </body>  
+</html>
